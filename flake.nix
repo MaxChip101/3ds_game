@@ -1,5 +1,6 @@
 {
-  description = "3ds daw dev shell";
+  description = "3DS DAW dev shell";
+
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     devkitnix = {
@@ -7,6 +8,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
+
   outputs =
     {
       self,
@@ -19,21 +21,28 @@
         inherit system;
         overlays = [ devkitnix.overlays.default ];
       };
+      armShell = pkgs.mkShell.override {
+        stdenv = pkgs.devkitNix.stdenvARM;
+      };
     in
     {
       devShells.${system} = {
-        default = pkgs.mkShell {
-          packages = with pkgs; [
-            zig_0_16
-            azahar
+        default = armShell {
+          packages = [
+            pkgs.zig_0_16
+            pkgs.azahar
+          ];
+          shellHook = ''
+            export PATH="${pkgs.azahar}/bin:$PATH"
+          '';
+        };
+
+        emu = pkgs.mkShell {
+          packages = [
+            pkgs.azahar
+            pkgs.zig_0_16
           ];
         };
-        dkp =
-          (pkgs.mkShell.override {
-            stdenv = pkgs.devkitNix.stdenvARM;
-          })
-            {
-            };
       };
     };
 }
