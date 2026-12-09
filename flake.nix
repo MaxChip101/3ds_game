@@ -1,5 +1,5 @@
 {
-  description = "3DS DAW dev shell";
+  description = "3DS game dev shell";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";

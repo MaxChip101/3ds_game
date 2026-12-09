@@ -1,5 +1,5 @@
 .{
-    .name = ._3ds_daw,
+    .name = ._3ds_game,
     .version = "0.0.0",
     .fingerprint = 0x338f94eec88e58f6,
     .minimum_zig_version = "0.16.0",
