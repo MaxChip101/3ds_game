@@ -33,7 +33,9 @@
             pkgs.azahar
           ];
           shellHook = ''
-            export PATH="${pkgs.azahar}/bin:$PATH"
+            export PATH="${pkgs.zig_0_16}/bin:${pkgs.azahar}/bin:$PATH"
+            echo "zig:    $(command -v zig || echo missing)"
+            echo "azahar: $(command -v azahar || echo missing)"
           '';
         };
 
