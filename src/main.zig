@@ -10,7 +10,7 @@ pub export fn main(argc: c_int, argv: [*c][*c]u8) c_int {
     defer ctru.gfxExit();
 
     _ = ctru.consoleInit(ctru.GFX_TOP, null);
-    _ = ctru.printf("3ds daw booting\n");
+    _ = ctru.printf("3ds booted\n");
 
     while (ctru.aptMainLoop()) {
         ctru.hidScanInput();
